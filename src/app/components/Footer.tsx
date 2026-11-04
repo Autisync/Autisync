@@ -50,7 +50,7 @@ const navigation = {
   social: [
     {
       name: "Facebook",
-      href: "https://www.facebook.com/autisync",
+      href: "https://www.facebook.com/autisyncc",
       icon: (props: React.SVGProps<SVGSVGElement>) => (
         <svg
           viewBox="0 0 24 24"
@@ -74,7 +74,7 @@ const navigation = {
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/autisync__/",
+      href: "https://www.instagram.com/autisync_/",
       icon: (props: React.SVGProps<SVGSVGElement>) => (
         <svg
           viewBox="0 0 24 24"

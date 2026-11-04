@@ -152,8 +152,8 @@ const orgSchema = {
     // company page, Google Business Profile and Clutch listing here (and in
     // the footer) once they exist.
     sameAs: [
-        "https://www.facebook.com/autisync",
-        "https://www.instagram.com/autisync__/",
+        "https://www.facebook.com/autisyncc",
+        "https://www.instagram.com/autisync_/",
     ],
     areaServed: [
         { "@type": "Country", name: "United Kingdom" },
