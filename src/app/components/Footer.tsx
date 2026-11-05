@@ -15,7 +15,7 @@ const FOOTER = {
     resources: "Resources",
     links: [
       ["About Us", "/about"], ["Portfolio", "/portfolio"], ["Solutions", "/solutions/devServices"], ["Service Packages", "/servicepackage"],
-      ["Autisync CRM", "/crm"], ["CRM for Estate Agents", "/crm/estate-agents"], ["Step-Inside Websites", "/websites/step-inside"], ["Clinics & Salons", "/clinics"], ["CallCatch for Trades", "https://calls.autisync.com"], ["Free Tools", "/tools"],
+      ["Autisync CRM", "/crm"], ["CRM for Estate Agents", "/crm/estate-agents"], ["Step-Inside Websites", "/websites/step-inside"], ["Clinics & Salons", "/clinics"], ["CallCatch for Trades", "https://calls.autisync.com"], ["SecureVoult Password Manager", "/securevoult"], ["Free Tools", "/tools"],
     ],
     res: [["Service Questionnaire", "/ServiceQuestionaire"], ["Contact Us", "/contact"], ["Websites in the UK", "/web-design-uk"], ["Website Design in Angola", "/angola"], ["Website Design in Namibia", "/namibia"], ["Websites in Portugal (PT)", "/pt/portugal"]],
     privacy: "Privacy Policy", terms: "Terms of Use",

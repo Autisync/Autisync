@@ -23,6 +23,7 @@ import {
   CursorArrowRaysIcon,
   PhoneArrowDownLeftIcon,
   ShieldCheckIcon,
+  KeyIcon,
   Squares2X2Icon,
 } from "@heroicons/react/24/outline";
 
@@ -60,6 +61,11 @@ const solutions = [
     description: "Missed-call text-back for UK trades. Your calls, never shared or sold",
     href: "https://calls.autisync.com",
     icon: PhoneArrowDownLeftIcon,
+  },  {
+    name: "SecureVoult Password Manager",
+    description: "Passwords, 2FA, passkeys and files, encrypted on your device",
+    href: "/securevoult",
+    icon: KeyIcon,
   },
 ];
 
