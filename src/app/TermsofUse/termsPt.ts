@@ -2,7 +2,7 @@
 // Estrutura idêntica a `sections` em src/app/TermsofUse/terms.tsx (mesmos ids, mesma ordem,
 // mesmo número de secções, blocos e itens de lista).
 
-export const LAST_UPDATED_PT = "15 de março de 2026";
+export const LAST_UPDATED_PT = "9 de dezembro de 2026";
 export const EFFECTIVE_DATE_PT = "15 de março de 2026";
 
 export const sectionsPt = [
@@ -26,11 +26,11 @@ export const sectionsPt = [
         content: [
             {
                 heading: null,
-                body: `A Autisync é uma agência digital criativa que presta serviços que incluem o desenvolvimento de sites e aplicações, design gráfico, gestão de redes sociais, manutenção de websites e sistemas, criação de lojas de comércio eletrónico e email marketing. Operamos no Reino Unido, em Portugal, na Namíbia e em Angola.`,
+                body: `Autisync é o nome comercial da Maheldom Consulting, Lda, sociedade registada em Angola (NIF 5003472418, matrícula 41063-26/260824), com sede em Talatona, Luanda. É uma agência digital criativa que presta serviços que incluem o desenvolvimento de sites e aplicações, design gráfico, gestão de redes sociais, manutenção de websites e sistemas, criação de lojas de comércio eletrónico e email marketing. Operamos no Reino Unido, em Portugal, na Namíbia e em Angola.`,
             },
             {
                 heading: null,
-                body: `As referências a «Autisync», «nós», «nosso» ou «nossa» nos presentes Termos dizem respeito à agência Autisync e à sua equipa. As referências ao «utilizador» e a «seu» ou «sua» dizem respeito à pessoa ou organização que utiliza o nosso Site ou que contrata os nossos serviços.`,
+                body: `As referências a «Autisync», «nós», «nosso» ou «nossa» nos presentes Termos dizem respeito a essa sociedade e à sua equipa. As referências ao «utilizador» e a «seu» ou «sua» dizem respeito à pessoa ou organização que utiliza o nosso Site ou que contrata os nossos serviços.`,
             },
         ],
     },
@@ -141,6 +141,10 @@ export const sectionsPt = [
             {
                 heading: "Sem garantia de resultados",
                 body: `Embora nos orgulhemos da qualidade do nosso trabalho, a Autisync não garante resultados específicos dos seus serviços — incluindo, entre outros, o posicionamento nos motores de pesquisa, o crescimento das receitas ou as métricas de interação nas redes sociais. Os resultados dependem de muitos fatores fora do nosso controlo.`,
+            },
+            {
+                heading: "Ferramentas e roteiros gratuitos",
+                body: `As nossas ferramentas gratuitas, o diagnóstico e os roteiros gratuitos dão informação geral de gestão com base no que nos indica. Um roteiro gratuito é escrito por um modelo de inteligência artificial a partir das suas respostas; os números que apresenta são estimativas feitas com os valores que nos deu. Não constitui aconselhamento profissional, jurídico, fiscal ou financeiro e não garante qualquer resultado. Confirme-o à luz da sua situação antes de agir com base nele.`,
             },
             {
                 heading: "Conteúdos de terceiros",

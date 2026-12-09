@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "21 October 2026";
+const LAST_UPDATED = "9 December 2026";
 
 const sections: LegalSection[] = [
     {
@@ -111,7 +111,8 @@ const sections: LegalSection[] = [
                 list: [
                     "Suggested replies: the text of a message or comment is sent to our AI provider to draft an answer. A member of the business's staff reads it, can change it, and decides whether to send it.",
                     "Keyword replies: when someone comments a word the business has chosen (for example \"DEMO\") on one of its posts, the business sends that person one private message with the information they asked for, and the comment is noted on their contact record.",
-                    "Both are off until the business turns them on, and the business can turn them off at any time.",
+                    "Free roadmaps: a business can offer a survey page that sends each person a written plan made from their answers. The answers, the person's first name and the name of their business are sent to our AI provider, which writes the text; their email address and phone number are not sent.",
+                    "All are off until the business turns them on, and the business can turn them off at any time.",
                 ],
             },
         ],
@@ -141,7 +142,7 @@ const sections: LegalSection[] = [
                     "Google — where a business has connected its Google account, calendar events and, if enabled, Business Profile reviews travel through Google's APIs, under Google's own terms.",
                     "Hetzner Online GmbH, our hosting provider, which runs the servers the data sits on, in Nuremberg, Germany.",
                     "Cloudflare, Inc., which sits in front of our servers to protect them from attacks and carry traffic to them securely.",
-                    "OpenAI (OpenAI Ireland Ltd), only when a business uses suggested replies: the text of that message or comment is sent to OpenAI's European endpoint to draft the reply. Under OpenAI's API terms it is not used to train their models.",
+                    "OpenAI (OpenAI Ireland Ltd), only when a business uses suggested replies or free roadmaps: the text of that message or comment, or the survey answers, is sent to OpenAI's European endpoint to draft the reply or write the roadmap. Under OpenAI's API terms it is not used to train their models.",
                     "An email delivery provider, for messages sent by email.",
                 ],
             },

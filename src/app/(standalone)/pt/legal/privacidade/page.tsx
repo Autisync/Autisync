@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "21 de outubro de 2026";
+const LAST_UPDATED = "9 de dezembro de 2026";
 
 const sections: LegalSection[] = [
     {
@@ -114,7 +114,8 @@ const sections: LegalSection[] = [
                 list: [
                     "Respostas sugeridas: o texto de uma mensagem ou comentário é enviado ao nosso fornecedor de IA para redigir uma resposta. Um membro da equipa da empresa lê-a, pode alterá-la e decide se a envia.",
                     "Respostas por palavra-chave: quando alguém comenta uma palavra escolhida pela empresa (por exemplo \"DEMO\") numa das suas publicações, a empresa envia a essa pessoa uma mensagem privada com a informação pedida, e o comentário fica registado na ficha do contacto.",
-                    "Ambas estão desligadas até a empresa as ligar, e a empresa pode desligá-las a qualquer momento.",
+                    "Roteiros gratuitos: uma empresa pode disponibilizar uma página com um questionário que envia a cada pessoa um plano escrito a partir das suas respostas. As respostas, o primeiro nome da pessoa e o nome do seu negócio são enviados ao nosso fornecedor de IA, que escreve o texto; o e-mail e o telemóvel não são enviados.",
+                    "Todas estão desligadas até a empresa as ligar, e a empresa pode desligá-las a qualquer momento.",
                 ],
             },
         ],
@@ -144,7 +145,7 @@ const sections: LegalSection[] = [
                     "Google — quando uma empresa liga a sua conta Google, os eventos de calendário e, se ativadas, as avaliações do Perfil da Empresa passam pelas APIs da Google, ao abrigo dos termos da própria Google.",
                     "Hetzner Online GmbH, o nosso fornecedor de alojamento, que gere os servidores onde os dados estão guardados, em Nuremberga, na Alemanha.",
                     "Cloudflare, Inc., que fica à frente dos nossos servidores para os proteger de ataques e encaminhar o tráfego até eles de forma segura.",
-                    "OpenAI (OpenAI Ireland Ltd), apenas quando uma empresa utiliza as respostas sugeridas: o texto dessa mensagem ou comentário é enviado para o serviço europeu da OpenAI para redigir a resposta. Nos termos da API da OpenAI, não é utilizado para treinar os seus modelos.",
+                    "OpenAI (OpenAI Ireland Ltd), apenas quando uma empresa utiliza as respostas sugeridas ou os roteiros gratuitos: o texto dessa mensagem ou comentário, ou as respostas ao questionário, é enviado para o serviço europeu da OpenAI para redigir a resposta ou escrever o roteiro. Nos termos da API da OpenAI, não é utilizado para treinar os seus modelos.",
                     "Um fornecedor de envio de e-mail, para as mensagens enviadas por e-mail.",
                 ],
             },

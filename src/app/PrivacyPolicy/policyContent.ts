@@ -14,7 +14,11 @@
  *   events purged after 400 days);
  * - Vercel Web Analytics: src/app/components/SiteAnalytics.tsx;
  * - browser storage: the keys listed under "device" (grep localStorage and
- *   sessionStorage in src/).
+ *   sessionStorage in src/);
+ * - the free roadmap: the CRM's backend/src/services/roadmap.ts (what is kept,
+ *   what is sent to the AI provider in buildRoadmapMessages, the one-way IP
+ *   code, the 24-month purge) and backend/src/services/ai/client.ts (OpenAI's
+ *   European endpoint).
  *
  * Text conventions: "[label](href)" becomes a link, and email addresses are
  * linked automatically (see renderText in privacy.tsx).
@@ -52,15 +56,13 @@ export const POLICY_URL = { en: "/PrivacyPolicy", pt: "/pt/privacidade" } as con
 
 const EMAIL = "info@autisync.com";
 const WHATSAPP = "+44 7795 866571";
-const REP_PLACEHOLDER = "[Representative to be appointed: name and address]";
-const REP_PLACEHOLDER_PT = "[Representante a nomear: nome e morada]";
 
 const en: PolicyDoc = {
     lang: "en",
     kicker: "Legal",
     title: "Privacy Policy",
     lastUpdatedLabel: "Last updated",
-    lastUpdated: "21 October 2026",
+    lastUpdated: "9 December 2026",
     standfirst:
         "How Autisync collects, uses and protects personal data through this website and when you contact us or become a client, in the United Kingdom, Portugal, Angola, Namibia and elsewhere.",
     otherLanguage: { label: "Ler em português", href: POLICY_URL.pt, hrefLang: "pt-PT" },
@@ -79,16 +81,12 @@ const en: PolicyDoc = {
                         { term: "Registered office", def: "Edifício do Shopping Jardim do Patriota, Rua Lar do Patriota, Bairro Patriota, Talatona, Luanda, Angola" },
                         { term: "Registration", def: "Conservatória do Registo Comercial do Guiché Único da Empresa, n.º 41063-26/260824 · NIF 5003472418" },
                         { term: "Privacy contact", def: `${EMAIL} (please write “Privacy” in the subject) · WhatsApp ${WHATSAPP}` },
-                        { term: "Representative in the European Union (GDPR, Article 27)", def: REP_PLACEHOLDER },
-                        { term: "Representative in the United Kingdom (UK GDPR, Article 27)", def: REP_PLACEHOLDER },
+                        { term: "Representatives in the European Union and the United Kingdom (Article 27)", def: "None appointed yet. Until we appoint them, write to us at the privacy contact above. You can also go straight to the authorities listed under “Complaints”." },
                     ],
                 },
                 {
-                    body: "You can write to our representatives instead of us about anything in this policy, and regulators can contact them too.",
-                },
-                {
                     heading: "What this policy covers",
-                    body: "This website, www.autisync.com, in English and Portuguese: its pages, the free tools, the quiz (/quiz and /pt/diagnostico), the contact forms, the service questionnaires and the call booking calendar; the messages you send us by email, phone or WhatsApp; and the data of people who become our clients, alongside the terms of their contract.",
+                    body: "This website, www.autisync.com, in English and Portuguese: its pages, the free tools, the quiz (/quiz and /pt/diagnostico), the contact forms, the service questionnaires and the call booking calendar; the free roadmap pages at app.autisync.com/apps/roadmap, where you answer a survey and are sent a written plan; the messages you send us by email, phone or WhatsApp; and the data of people who become our clients, alongside the terms of their contract.",
                 },
                 {
                     body: "It does not cover the data that a business handles through our products. When a business uses Autisync CRM or CallCatch to deal with its own customers, that business is the controller and we act only on its instructions, as its processor. That is explained in the [Autisync CRM Privacy Policy](/legal/privacy).",
@@ -102,6 +100,7 @@ const en: PolicyDoc = {
                 {
                     list: [
                         "We collect what you type into our forms or send us, and a little about your visit.",
+                        "Our free roadmaps are written by an AI language model from the answers you give. Your email address and phone number are not sent to it.",
                         "We use it to answer you, to prepare and deliver our work, and to see which pages help. We never sell it and never use it to build advertising profiles.",
                         "This website sets no cookies. Our visit measurement stores nothing on your device, and you can switch it off on this page.",
                         "We do not use Google Analytics, the Meta (Facebook) Pixel, advertising networks or Google Fonts on this website.",
@@ -148,6 +147,15 @@ const en: PolicyDoc = {
                         "What: your name, email address, phone number, business name or website, what you would like to talk about, the time you choose, your time zone and language, any campaign tags in the link, and the IP address it came from, which our CRM uses to stop abuse.",
                         "Why: to book the call, send you a confirmation and hold the call.",
                         "Legal basis: steps you ask us to take before a possible contract (Article 6(1)(b)).",
+                    ],
+                },
+                {
+                    heading: "Free roadmap (app.autisync.com/apps/roadmap)",
+                    list: [
+                        "What: your answers about your business (what kind it is, where it is, who works there, what you do today, roughly how many customers you serve and what they spend, what you have tried and what you do not want to do), your name, the name of the business, your email address, your phone number if you give it, the boxes you tick, any campaign tags in the link, and, to stop abuse, a one-way code made from the IP address the request came from (the IP address itself is not kept). Please do not include health information or other sensitive data: the survey does not need it.",
+                        "Why: to write your roadmap, email you a private link to it, and keep a record in our CRM of who asked for one. We message you by SMS or WhatsApp, or send you news and offers, only if you tick the box for it.",
+                        "How it is written: by an AI language model. Your answers, your first name and the name of your business are sent to our AI provider, which writes the text; your email address, your phone number and your surname are not sent. The figures in the roadmap and the step it starts with are worked out by our own software from your answers, not by the AI. Your roadmap is reached through the private link we email you; our team can read it in our CRM.",
+                        "Legal basis: steps you ask us to take before a possible contract (Article 6(1)(b)); where you write for a company, our legitimate interest in answering business enquiries (Article 6(1)(f)). SMS, WhatsApp and marketing emails: your consent (Article 6(1)(a)), which you can withdraw at any time.",
                     ],
                 },
                 {
@@ -270,6 +278,7 @@ const en: PolicyDoc = {
                         { term: "Vercel Inc. (United States)", def: "Hosts this website, runs the code behind its forms, and provides Vercel Web Analytics." },
                         { term: "Microsoft (Microsoft 365)", def: "Sends the emails that pass form submissions to our team and the confirmation you receive." },
                         { term: "Cloudflare, Inc. (United States)", def: "Turnstile, the check against spam on our forms." },
+                        { term: "OpenAI (OpenAI Ireland Ltd)", def: "Writes the text of the free roadmaps. The answers, first name and business name are sent to OpenAI's European endpoint. Under OpenAI's API terms they are not used to train its models." },
                     ],
                 },
                 {
@@ -305,6 +314,7 @@ const en: PolicyDoc = {
                 {
                     definitions: [
                         { term: "Enquiries that do not lead to work (forms, quiz, bookings, messages)", def: "Up to 24 months after our last contact with you, then deleted." },
+                        { term: "Free roadmap requests (your answers and the roadmap)", def: "24 months after you asked for it, then deleted automatically. If you become a client, your contact details are kept as a client's." },
                         { term: "Clients", def: "For as long as we work together and 24 months after that; invoices and accounting records for as long as tax and accounting law requires in the country concerned." },
                         { term: "Marketing", def: "Until you say no. After that we keep only your email address or number on a do-not-contact list, so that we respect your choice." },
                         { term: "Autisync visitor tracker", def: "Events: 400 days. The daily values used to make visitor codes: deleted within two days." },
@@ -422,7 +432,7 @@ const pt: PolicyDoc = {
     kicker: "Informação legal",
     title: "Política de Privacidade",
     lastUpdatedLabel: "Última atualização",
-    lastUpdated: "21 de outubro de 2026",
+    lastUpdated: "9 de dezembro de 2026",
     standfirst:
         "Como a Autisync recolhe, utiliza e protege dados pessoais através deste website e quando nos contacta ou se torna nosso cliente, no Reino Unido, em Portugal, em Angola, na Namíbia e noutros países.",
     otherLanguage: { label: "Read in English", href: POLICY_URL.en, hrefLang: "en" },
@@ -441,16 +451,12 @@ const pt: PolicyDoc = {
                         { term: "Sede", def: "Edifício do Shopping Jardim do Patriota, Rua Lar do Patriota, Bairro Patriota, Talatona, Luanda, Angola" },
                         { term: "Registo", def: "Conservatória do Registo Comercial do Guiché Único da Empresa, n.º 41063-26/260824 · NIF 5003472418" },
                         { term: "Contacto para privacidade", def: `${EMAIL} (indique «Privacidade» no assunto) · WhatsApp ${WHATSAPP}` },
-                        { term: "Representante na União Europeia (RGPD, artigo 27.º)", def: REP_PLACEHOLDER_PT },
-                        { term: "Representante no Reino Unido (UK GDPR, artigo 27.º)", def: REP_PLACEHOLDER_PT },
+                        { term: "Representantes na União Europeia e no Reino Unido (artigo 27.º)", def: "Ainda não nomeados. Até os nomearmos, escreva-nos para o contacto de privacidade acima. Pode também dirigir-se diretamente às autoridades indicadas em «Reclamações»." },
                     ],
                 },
                 {
-                    body: "Pode dirigir-se aos nossos representantes, em vez de a nós, sobre qualquer assunto desta política, e as autoridades de controlo também os podem contactar.",
-                },
-                {
                     heading: "O que esta política abrange",
-                    body: "Este website, www.autisync.com, em inglês e em português: as suas páginas, as ferramentas gratuitas, o diagnóstico (/quiz e /pt/diagnostico), os formulários de contacto, os questionários de serviços e o calendário de marcação de chamadas; as mensagens que nos envia por e-mail, telefone ou WhatsApp; e os dados das pessoas que se tornam nossos clientes, a par das condições do respetivo contrato.",
+                    body: "Este website, www.autisync.com, em inglês e em português: as suas páginas, as ferramentas gratuitas, o diagnóstico (/quiz e /pt/diagnostico), os formulários de contacto, os questionários de serviços e o calendário de marcação de chamadas; as páginas do roteiro gratuito em app.autisync.com/apps/roadmap, onde responde a um questionário e recebe um plano escrito; as mensagens que nos envia por e-mail, telefone ou WhatsApp; e os dados das pessoas que se tornam nossos clientes, a par das condições do respetivo contrato.",
                 },
                 {
                     body: "Não abrange os dados que uma empresa trata através dos nossos produtos. Quando uma empresa utiliza o Autisync CRM ou o CallCatch com os seus próprios clientes, é essa empresa a responsável pelo tratamento e nós agimos apenas segundo as suas instruções, como seu subcontratante. Isso está explicado na [Política de Privacidade do Autisync CRM](/pt/legal/privacidade).",
@@ -464,6 +470,7 @@ const pt: PolicyDoc = {
                 {
                     list: [
                         "Recolhemos o que escreve nos nossos formulários ou nos envia, e alguma informação sobre a sua visita.",
+                        "Os nossos roteiros gratuitos são escritos por um modelo de inteligência artificial a partir das respostas que nos dá. O seu e-mail e o seu telemóvel não lhe são enviados.",
                         "Utilizamos esses dados para lhe responder, para preparar e realizar o nosso trabalho e para perceber que páginas ajudam. Nunca os vendemos nem os usamos para criar perfis publicitários.",
                         "Este website não utiliza cookies. A nossa medição de visitas não guarda nada no seu dispositivo, e pode desligá-la nesta página.",
                         "Não utilizamos neste website o Google Analytics, o Píxel da Meta (Facebook), redes de publicidade nem o Google Fonts.",
@@ -510,6 +517,15 @@ const pt: PolicyDoc = {
                         "O quê: o seu nome, endereço de e-mail, número de telefone, nome da empresa ou website, o assunto de que quer falar, a hora que escolher, o seu fuso horário e idioma, as etiquetas de campanha do link e o endereço IP de onde veio, que o nosso CRM utiliza para impedir abusos.",
                         "Para quê: para marcar a chamada, enviar-lhe a confirmação e realizar a chamada.",
                         "Fundamento: diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alínea b)).",
+                    ],
+                },
+                {
+                    heading: "Roteiro gratuito (app.autisync.com/apps/roadmap)",
+                    list: [
+                        "O quê: as suas respostas sobre o seu negócio (de que tipo é, onde fica, quem lá trabalha, o que faz hoje, quantos clientes atende e quanto gastam, aproximadamente, o que já experimentou e o que não quer fazer), o seu nome, o nome do negócio, o seu e-mail, o seu telemóvel se o indicar, as caixas que assinalar, as etiquetas de campanha do link e, para impedir abusos, um código irreversível criado a partir do endereço IP de onde veio o pedido (o endereço IP em si não é guardado). Não inclua dados de saúde nem outros dados sensíveis: o questionário não precisa deles.",
+                        "Para quê: para escrever o seu roteiro, enviar-lhe por e-mail uma ligação privada para ele e ficar com o registo, no nosso CRM, de quem o pediu. Só lhe enviamos mensagens por SMS ou WhatsApp, ou novidades e ofertas, se assinalar a caixa respetiva.",
+                        "Como é escrito: por um modelo de inteligência artificial. As suas respostas, o seu primeiro nome e o nome do seu negócio são enviados ao nosso fornecedor de IA, que escreve o texto; o seu e-mail, o seu telemóvel e o seu apelido não são enviados. Os números do roteiro e o passo por onde ele começa são calculados pelo nosso próprio software a partir das suas respostas, e não pela IA. O seu roteiro abre-se pela ligação privada que lhe enviamos por e-mail; a nossa equipa pode lê-lo no nosso CRM.",
+                        "Fundamento: diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alínea b)); quando escreve em nome de uma empresa, o nosso interesse legítimo em responder a pedidos de empresas (artigo 6.º, n.º 1, alínea f)). SMS, WhatsApp e e-mails de marketing: o seu consentimento (artigo 6.º, n.º 1, alínea a)), que pode retirar a qualquer momento.",
                     ],
                 },
                 {
@@ -632,6 +648,7 @@ const pt: PolicyDoc = {
                         { term: "Vercel Inc. (Estados Unidos)", def: "Aloja este website, executa o código dos seus formulários e fornece o Vercel Web Analytics." },
                         { term: "Microsoft (Microsoft 365)", def: "Envia os e-mails que fazem chegar os formulários à nossa equipa e a confirmação que recebe." },
                         { term: "Cloudflare, Inc. (Estados Unidos)", def: "O Turnstile, a verificação contra spam nos nossos formulários." },
+                        { term: "OpenAI (OpenAI Ireland Ltd)", def: "Escreve o texto dos roteiros gratuitos. As respostas, o primeiro nome e o nome do negócio são enviados para o serviço europeu da OpenAI. Nos termos da API da OpenAI, não são utilizados para treinar os seus modelos." },
                     ],
                 },
                 {
@@ -667,6 +684,7 @@ const pt: PolicyDoc = {
                 {
                     definitions: [
                         { term: "Pedidos que não dão origem a trabalho (formulários, diagnóstico, marcações, mensagens)", def: "Até 24 meses após o nosso último contacto consigo; depois, são apagados." },
+                        { term: "Pedidos de roteiro gratuito (as suas respostas e o roteiro)", def: "24 meses depois de o pedir; depois, são apagados automaticamente. Se se tornar cliente, os seus dados de contacto passam a ser guardados como os de um cliente." },
                         { term: "Clientes", def: "Enquanto trabalharmos juntos e durante 24 meses depois disso; as faturas e os registos contabilísticos, durante o prazo exigido pela lei fiscal e contabilística do país em causa." },
                         { term: "Marketing", def: "Até nos dizer que não quer. A partir daí, guardamos apenas o seu e-mail ou número numa lista de exclusão, para respeitarmos a sua escolha." },
                         { term: "Contador de visitas da Autisync", def: "Eventos: 400 dias. Os valores diários usados para criar os códigos de visitante: apagados no prazo de dois dias." },

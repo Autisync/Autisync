@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import LegalBackBar from "@/app/components/LegalBackBar";
 import { EFFECTIVE_DATE_PT, LAST_UPDATED_PT, UI_PT, sectionsPt } from "./termsPt";
 
-const LAST_UPDATED = "15 March 2026";
+const LAST_UPDATED = "9 December 2026";
 const EFFECTIVE_DATE = "15 March 2026";
 
 const sections = [
@@ -28,11 +28,11 @@ const sections = [
         content: [
             {
                 heading: null,
-                body: `Autisync is a creative digital agency offering services including website and application development, graphic design, social media management, website and system maintenance, e-commerce store setup, and email marketing. We operate across the United Kingdom, Portugal, Namibia, and Angola.`,
+                body: `Autisync is a trading name of Maheldom Consulting, Lda, a company registered in Angola (NIF 5003472418, matrícula 41063-26/260824), with its registered office in Talatona, Luanda. It is a creative digital agency offering services including website and application development, graphic design, social media management, website and system maintenance, e-commerce store setup, and email marketing. We operate across the United Kingdom, Portugal, Namibia, and Angola.`,
             },
             {
                 heading: null,
-                body: `References to "Autisync", "we", "us", or "our" throughout these Terms refer to the Autisync agency and its team. References to "you" or "your" refer to the individual or organisation using our Website or engaging our services.`,
+                body: `References to "Autisync", "we", "us", or "our" throughout these Terms refer to that company and its team. References to "you" or "your" refer to the individual or organisation using our Website or engaging our services.`,
             },
         ],
     },
@@ -143,6 +143,10 @@ const sections = [
             {
                 heading: "No guarantee of results",
                 body: `While we take pride in the quality of our work, Autisync does not guarantee specific outcomes from our services — including but not limited to search engine rankings, revenue growth, or social media engagement metrics. Results depend on many factors outside our control.`,
+            },
+            {
+                heading: "Free tools and roadmaps",
+                body: `Our free tools, the quiz and the free roadmaps give general business information based on what you tell us. A free roadmap is written by an artificial intelligence model from your answers; the figures in it are estimates made from the numbers you gave. It is not professional, legal, tax or financial advice, and it does not guarantee any result. Check it against your own situation before acting on it.`,
             },
             {
                 heading: "Third-party content",
