@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { EN_TO_PT } from "@/lib/i18n/routes";
+import { OFFERS, isLive } from "@/lib/offers";
 import { INDUSTRY_PAGES } from "./(main)/crm/industries";
 import LASTMOD from "@/lib/lastmod.json";
 
@@ -195,7 +196,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         // Step-inside websites and the free tools (SEO problem pages), each
         // with its Portuguese twin.
-        ...["/websites/step-inside", "/tools", "/tools/missed-call-cost", "/tools/website-cost", "/book"].flatMap((path) => {
+        ...["/websites/step-inside", "/tools", "/tools/missed-call-cost", "/tools/website-cost", "/book", "/offers",
+            ...OFFERS.filter((o) => o.lang === "en" && isLive(o)).map((o) => `/offers/${o.slug}`)].flatMap((path) => {
             const languages = { en: `${BASE_URL}${path}`, pt: `${BASE_URL}${EN_TO_PT[path]}` };
             const priority = path === "/tools" ? 0.6 : 0.8;
             return [

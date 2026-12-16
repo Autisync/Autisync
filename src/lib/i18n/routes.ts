@@ -4,6 +4,7 @@
  * gets a Portuguese twin.
  */
 import type { Metadata } from "next";
+import { OFFERS } from "../offers";
 
 export const BASE_URL = "https://www.autisync.com";
 
@@ -39,6 +40,11 @@ export const EN_TO_PT: Record<string, string> = {
     "/legal/privacy": "/pt/legal/privacidade",
     "/legal/terms": "/pt/legal/termos",
     "/legal/data-deletion": "/pt/legal/eliminacao-de-dados",
+    "/offers": "/pt/ofertas",
+    // Each offer and its twin (lib/offers.ts).
+    ...Object.fromEntries(
+        OFFERS.filter((o) => o.lang === "en").map((o) => [`/offers/${o.slug}`, `/pt/ofertas/${o.twin}`]),
+    ),
 };
 
 export const PT_TO_EN: Record<string, string> = Object.fromEntries(

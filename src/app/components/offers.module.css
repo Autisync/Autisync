@@ -1,0 +1,195 @@
+/* The offer pages (/offers, /pt/ofertas): the funnel look of crm.module.css
+   (charcoal, warm off-white, gold for the one thing to do) with the layout
+   these pages need. Colours come from the tokens on .page. */
+
+.heroGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+.heroImg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 80px rgba(185, 139, 47, 0.12);
+}
+.area {
+  margin-top: 18px !important;
+  font-size: 15px;
+  color: var(--muted);
+}
+.area b {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.band {
+  background: var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+}
+.list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  font-size: 17px;
+}
+.list svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--gold);
+  margin-top: 3px;
+}
+.steps {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+  counter-reset: s;
+}
+.steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: start;
+  font-size: 17px;
+}
+.steps li::before {
+  content: counter(s);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 154, 60, 0.55);
+  color: var(--gold);
+  font: 600 15px/1 var(--display);
+}
+
+.request {
+  scroll-margin-top: 72px;
+}
+.requestGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.form {
+  display: grid;
+  gap: 16px;
+}
+.done {
+  display: grid;
+  gap: 14px;
+}
+.doneRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.wa {
+  background: #25d366;
+  color: #0b2a17 !important;
+}
+.small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.terms {
+  margin-top: 28px !important;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 640px;
+}
+.ended {
+  border: 1px solid var(--line);
+  background: var(--gold-soft);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 18px;
+}
+.cardLink {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.cardLink:hover {
+  border-color: var(--gold-2);
+  transform: translateY(-2px);
+}
+.cardLink img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.cardBody {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px 20px;
+  align-content: start;
+}
+.cardBody h3 {
+  font-size: 19px !important;
+}
+.cardBody p {
+  font-size: 15px;
+  color: var(--muted);
+}
+.cardMore {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .heroGrid,
+  .twoCol,
+  .requestGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardLink {
+    transition: none;
+  }
+  .cardLink:hover {
+    transform: none;
+  }
+}

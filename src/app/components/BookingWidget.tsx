@@ -124,7 +124,11 @@ export interface BookingPrefill { name?: string; email?: string; phone?: string;
 
 /** prefill: details the visitor has already given on this page (the quiz), so they are not asked twice. */
 /** preferMinutes: start on the free service of that length ("Book a free 15-minute call"), when there is one. */
-export default function BookingWidget({ lang = "en", prefill, preferMinutes }: { lang?: Lang; prefill?: BookingPrefill; preferMinutes?: number }) {
+/** track: where the booking came from, when the page knows better than its address (an offer's page: campaign offer-<token>). */
+export default function BookingWidget({ lang = "en", prefill, preferMinutes, track }: {
+    lang?: Lang; prefill?: BookingPrefill; preferMinutes?: number;
+    track?: { source?: string; medium?: string; campaign?: string };
+}) {
     const t = COPY[lang];
     const locale = lang === "pt" ? "pt-PT" : "en-GB";
 
@@ -264,8 +268,8 @@ export default function BookingWidget({ lang = "en", prefill, preferMinutes }: {
                     startsAt: slot.starts.toISOString(), endsAt: slot.ends.toISOString(),
                     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
                     serviceId: service.id, locationId: base.selectedLocationId || undefined, language: lang,
-                    utm_source: params?.get("utm_source") || undefined, utm_medium: params?.get("utm_medium") || undefined,
-                    utm_campaign: params?.get("utm_campaign") || undefined, website: form.website,
+                    utm_source: params?.get("utm_source") || track?.source || undefined, utm_medium: params?.get("utm_medium") || track?.medium || undefined,
+                    utm_campaign: track?.campaign || params?.get("utm_campaign") || undefined, website: form.website,
                 }),
             });
             const data = await r.json().catch(() => ({}));

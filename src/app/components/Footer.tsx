@@ -15,7 +15,7 @@ const FOOTER = {
     resources: "Resources",
     links: [
       ["About Us", "/about"], ["Portfolio", "/portfolio"], ["Solutions", "/solutions/devServices"], ["Service Packages", "/servicepackage"],
-      ["Autisync CRM", "/crm"], ["CRM for Estate Agents", "/crm/estate-agents"], ["Step-Inside Websites", "/websites/step-inside"], ["Clinics & Salons", "/clinics"], ["CallCatch for Trades", "https://calls.autisync.com"], ["SecureVoult Password Manager", "/securevoult"], ["Free Tools", "/tools"],
+      ["Autisync CRM", "/crm"], ["CRM for Estate Agents", "/crm/estate-agents"], ["Step-Inside Websites", "/websites/step-inside"], ["Clinics & Salons", "/clinics"], ["CallCatch for Trades", "https://calls.autisync.com"], ["SecureVoult Password Manager", "/securevoult"], ["Free Tools", "/tools"], ["Offers", "/offers"],
     ],
     res: [["Service Questionnaire", "/ServiceQuestionaire"], ["Contact Us", "/contact"], ["Websites in the UK", "/web-design-uk"], ["Website Design in Angola", "/angola"], ["Website Design in Namibia", "/namibia"], ["Websites in Portugal (PT)", "/pt/portugal"]],
     privacy: "Privacy Policy", terms: "Terms of Use",
@@ -33,7 +33,7 @@ const FOOTER = {
     resources: "Recursos",
     links: [
       ["Sobre Nós", "/pt/sobre"], ["Portfólio", "/pt/portfolio"], ["Serviços", "/pt/servicos/desenvolvimento"], ["Preços e Pacotes", "/pt/precos"],
-      ["CRM para Imobiliárias", "/crm/imobiliarias"], ["Clínicas e Salões", "/pt/clinicas"],
+      ["CRM para Imobiliárias", "/crm/imobiliarias"], ["Clínicas e Salões", "/pt/clinicas"], ["Ofertas", "/pt/ofertas"],
     ],
     res: [["Questionário de Serviços", "/pt/questionario"], ["Contacto", "/pt/contacto"], ["Criação de Sites em Angola", "/pt/angola"], ["Criação de Sites em Portugal", "/pt/portugal"], ["Website Design in Namibia (EN)", "/namibia"], ["Websites in the UK (EN)", "/web-design-uk"]],
     privacy: "Política de Privacidade", terms: "Termos de Utilização",
