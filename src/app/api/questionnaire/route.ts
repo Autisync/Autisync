@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 
+import { escapeHtmlDeep } from "@/lib/security/escape-html";
 import { getRateLimiter } from "@/lib/security/rate-limit";
 import { getRequestMeta } from "@/lib/security/request-meta";
 import {
@@ -18,7 +19,8 @@ const MAX_PAYLOAD_BYTES = 200_000;
 
 const trimOptional = (max: number) =>
   z
-    .union([z.string(), z.null(), z.undefined()])
+    .string()
+    .nullish()
     .transform((value) => (typeof value === "string" ? value.trim() : ""))
     .refine((value) => value.length <= max);
 
@@ -110,7 +112,9 @@ function formatValue(val: string | string[] | undefined): string {
   return val.trim() || "-";
 }
 
-function buildHtml(payload: Payload, meta?: InternalLeadMeta): string {
+function buildHtml(rawPayload: Payload, rawMeta?: InternalLeadMeta): string {
+  const payload = escapeHtmlDeep(rawPayload);
+  const meta = escapeHtmlDeep(rawMeta);
   const sectionBlocks = payload.sections
     .map((section) => {
       const rows = section.fields
@@ -245,7 +249,8 @@ function buildConfirmationText(payload: Payload, supportEmail: string): string {
   ].join("\n");
 }
 
-function buildConfirmationHtml(payload: Payload, supportEmail: string): string {
+function buildConfirmationHtml(rawPayload: Payload, supportEmail: string): string {
+  const payload = escapeHtmlDeep(rawPayload);
   return `<!DOCTYPE html>
 <html>
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 
+import { escapeHtmlDeep } from "@/lib/security/escape-html";
 import { getRateLimiter } from "@/lib/security/rate-limit";
 import { getRequestMeta } from "@/lib/security/request-meta";
 import { assessSpam, SpamDecision } from "@/lib/security/spam-score";
@@ -13,7 +14,8 @@ const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
 
 const trimOptional = (max: number) =>
   z
-    .union([z.string(), z.null(), z.undefined()])
+    .string()
+    .nullish()
     .transform((value) => (typeof value === "string" ? value.trim() : ""))
     .refine((value) => value.length <= max);
 
@@ -127,7 +129,9 @@ function buildText(d: ContactPayload, meta?: InternalLeadMeta): string {
   return lines.join("\n");
 }
 
-function buildHtml(d: ContactPayload, meta?: InternalLeadMeta): string {
+function buildHtml(rawD: ContactPayload, rawMeta?: InternalLeadMeta): string {
+  const d = escapeHtmlDeep(rawD);
+  const meta = escapeHtmlDeep(rawMeta);
   const utm = d.utm ?? {};
   const trk = d.tracking ?? {};
 
@@ -259,7 +263,8 @@ function buildConfirmationText(d: ContactPayload): string {
   ].join("\n");
 }
 
-function buildConfirmationHtml(d: ContactPayload): string {
+function buildConfirmationHtml(rawD: ContactPayload): string {
+  const d = escapeHtmlDeep(rawD);
   const supportEmail = process.env.OUTLOOK_SUPPORT_EMAIL ?? "support@autisync.com";
   const fullName = d.fullName || "there";
 
