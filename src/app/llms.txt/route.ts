@@ -9,6 +9,7 @@ import { siteStats } from "@/lib/site-stats";
 import { agencyPlans, extraUser } from "@/lib/estate-agency-plans";
 import { industryPlans } from "@/lib/industry-plans";
 import { crmLite, deliveryExtraDriver, deliveryPlans, whiteLabelBuild } from "@/lib/crm-pricing";
+import { CASES, caseClient, caseHref } from "@/lib/portfolio";
 import { INDUSTRY_PAGES } from "../(main)/crm/industries";
 
 export const dynamic = "force-static";
@@ -77,6 +78,7 @@ ${deliveryPlans.map((pl) => `- ${pl.name}: ${formatPrice(pl.price.GBP, "GBP")} /
 
 - [Prices and packages](${BASE}/servicepackage): all packages, prices and a pricing FAQ
 - [Portfolio](${BASE}/portfolio): websites, brand identities and IT projects
+${CASES.map((c) => `- [Case study: ${caseClient(c, "en")}](${BASE}${caseHref(c.key, "en")}): ${c.headline.en}`).join("\n")}
 - [About](${BASE}/about): company story and values
 - [Web & app development](${BASE}/solutions/devServices)
 - [Graphic design & branding](${BASE}/solutions/graphicDesign)
