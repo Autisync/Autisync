@@ -87,7 +87,8 @@ export const CASES: CaseStudy[] = [
         location: ANGOLA,
         years: "2024–2025",
         services: ["brand", "web"],
-        url: "https://www.grupogirassol.co.ao/",
+        // www.grupogirassol.co.ao was unreachable on 30 Dec 2026.
+        url: "https://grupo-girassol.vercel.app/",
         need: {
             en: "A group is seen in many places: on its buildings, on its team's safety gear, on a client's desk and online. Grupo Girassol needed all of them to look like the same company, and a website that shows the quality and scale of its work.",
             pt: "Um grupo é visto em muitos sítios: nos edifícios, no equipamento de segurança da equipa, na secretária de um cliente e online. O Grupo Girassol precisava que tudo parecesse da mesma empresa, e de um website que mostrasse a qualidade e a dimensão do seu trabalho.",
@@ -418,7 +419,7 @@ const OTHER_CLIENTS: Client[] = [
         location: ANGOLA,
         services: ["web"],
         logo: "/portfolio/logos/segucyber.webp",
-        url: "https://www.segucyber.ao/",
+        // No link: www.segucyber.ao was unreachable on 30 Dec 2026. Add its Vercel address as `url`.
         summary: {
             en: "A website that explains security services clearly to larger companies and shows the technical knowledge behind them.",
             pt: "Um website que explica com clareza os serviços de segurança a grandes empresas e mostra o conhecimento técnico por trás deles.",
@@ -453,7 +454,8 @@ const OTHER_CLIENTS: Client[] = [
         location: INTERNATIONAL,
         services: ["web"],
         logo: "/portfolio/logos/ninth-vision.webp",
-        url: "https://www.9thvision.com/",
+        // www.9thvision.com was unreachable on 30 Dec 2026.
+        url: "https://9th-vision.vercel.app/",
         summary: {
             en: "A corporate website with bold type and a clean structure, for a company that wants to be seen as forward-looking.",
             pt: "Um website corporativo com tipografia marcante e uma estrutura limpa, para uma empresa que quer ser vista como inovadora.",
