@@ -5,6 +5,7 @@
  */
 import type { Metadata } from "next";
 import { OFFERS } from "../offers";
+import { CASE_SLUGS } from "../portfolio-slugs";
 
 export const BASE_URL = "https://www.autisync.com";
 
@@ -41,6 +42,10 @@ export const EN_TO_PT: Record<string, string> = {
     "/legal/terms": "/pt/legal/termos",
     "/legal/data-deletion": "/pt/legal/eliminacao-de-dados",
     "/offers": "/pt/ofertas",
+    // Each case study and its twin (lib/portfolio-slugs.ts).
+    ...Object.fromEntries(
+        Object.values(CASE_SLUGS).map((s) => [`/portfolio/${s.en}`, `/pt/portfolio/${s.pt}`]),
+    ),
     // Each offer and its twin (lib/offers.ts).
     ...Object.fromEntries(
         OFFERS.filter((o) => o.lang === "en").map((o) => [`/offers/${o.slug}`, `/pt/ofertas/${o.twin}`]),

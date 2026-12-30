@@ -1,25 +1,21 @@
 import type { Metadata } from "next";
-import PortfolioClient from "./PortfolioClient";
 import { alternatesFor } from "@/lib/i18n/routes";
+import PortfolioIndex from "@/app/components/portfolio/PortfolioIndex";
 
 export const metadata: Metadata = {
-    title: "Portfólio",
+    title: "Portfólio: casos de clientes",
     description:
-        "O portfólio da Autisync: websites, aplicações web, identidade visual, consultoria de TI e marketing digital para empresas em Angola e não só.",
+        "O que os nossos clientes precisavam e o que criámos: websites, identidades visuais e sistemas de TI para empresas em Angola, na Namíbia, no Reino Unido e não só.",
     alternates: alternatesFor("/portfolio", "pt"),
     openGraph: {
-        title: "Portfólio Autisync — Trabalho de Que Nos Orgulhamos",
-        description:
-            "Websites institucionais, lojas online, identidades visuais e muito mais. Criados com rigor pela equipa da Autisync.",
+        title: "Portfólio da Autisync: casos de clientes",
+        description: "O que os nossos clientes precisavam e o que criámos: websites, identidades visuais e sistemas de TI.",
         url: "https://www.autisync.com/pt/portfolio",
         locale: "pt_AO",
+        images: [{ url: "/og-image.png" }],
     },
 };
 
 export default function PortfolioPagePt() {
-    return (
-        <div lang="pt">
-            <PortfolioClient />
-        </div>
-    );
+    return <PortfolioIndex lang="pt" />;
 }
