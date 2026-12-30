@@ -83,7 +83,7 @@ export const CASES: CaseStudy[] = [
             en: "One identity for an Angolan group, from the building sign to the desk calendar",
             pt: "Uma só identidade para um grupo angolano, da fachada ao calendário de secretária",
         },
-        sector: { en: "Business group", pt: "Grupo empresarial" },
+        sector: { en: "Construction and automotive services", pt: "Construção e serviços automóveis" },
         location: ANGOLA,
         years: "2024–2025",
         services: ["brand", "web"],
@@ -242,14 +242,14 @@ export const CASES: CaseStudy[] = [
             en: "One company in two languages, from the office to the work site",
             pt: "Uma empresa em duas línguas, do escritório ao local de trabalho",
         },
-        sector: { en: "Oil and gas services", pt: "Serviços de petróleo e gás" },
+        sector: { en: "Industrial cleaning, oil and gas services", pt: "Limpezas industriais, serviços de petróleo e gás" },
         location: { en: "Angola and UK", pt: "Angola e Reino Unido" },
         years: "2023–2024",
         services: ["brand", "web"],
         url: "https://blueh.vercel.app/",
         need: {
-            en: "Blue Horizon works between Angola and the UK, in a sector where safety comes first. It needed to present itself equally well in Portuguese and English, on paper, on protective gear and online.",
-            pt: "A Blue Horizon trabalha entre Angola e o Reino Unido, num setor em que a segurança está em primeiro lugar. Precisava de se apresentar igualmente bem em português e em inglês, no papel, no equipamento de proteção e online.",
+            en: "Blue Horizon provides industrial cleaning and oil and gas services between Angola and the UK, where safety comes first. It needed to present itself equally well in Portuguese and English, on paper, on protective gear and online.",
+            pt: "A Blue Horizon presta serviços de limpeza industrial e de petróleo e gás entre Angola e o Reino Unido, onde a segurança está em primeiro lugar. Precisava de se apresentar igualmente bem em português e em inglês, no papel, no equipamento de proteção e online.",
         },
         approach: [
             {
@@ -419,7 +419,8 @@ const OTHER_CLIENTS: Client[] = [
         location: ANGOLA,
         services: ["web"],
         logo: "/portfolio/logos/segucyber.webp",
-        // No link: www.segucyber.ao was unreachable on 30 Dec 2026. Add its Vercel address as `url`.
+        // www.segucyber.ao was unreachable on 30 Dec 2026.
+        url: "https://segu-cyber.vercel.app/",
         summary: {
             en: "A website that explains security services clearly to larger companies and shows the technical knowledge behind them.",
             pt: "Um website que explica com clareza os serviços de segurança a grandes empresas e mostra o conhecimento técnico por trás deles.",
@@ -430,6 +431,7 @@ const OTHER_CLIENTS: Client[] = [
         sector: { en: "Telecommunications", pt: "Telecomunicações" },
         location: ANGOLA,
         services: ["web"],
+        logo: "/portfolio/logos/evolution.webp",
         url: "https://www.evolutiontec.co.ao/",
         summary: {
             en: "Network infrastructure, antenna systems and consulting, set out so that a client can see what the company does.",
@@ -439,7 +441,7 @@ const OTHER_CLIENTS: Client[] = [
     {
         name: same("Shivali Investments"),
         sector: { en: "Investment and consulting", pt: "Investimento e consultoria" },
-        location: INTERNATIONAL,
+        location: NAMIBIA,
         services: ["web"],
         logo: "/portfolio/logos/shivali.webp",
         url: "https://www.shivaliinvestments.com/",
@@ -464,7 +466,7 @@ const OTHER_CLIENTS: Client[] = [
     {
         name: same("Your Pharmacy"),
         sector: { en: "Pharmacy", pt: "Farmácia" },
-        location: INTERNATIONAL,
+        location: NAMIBIA,
         services: ["web"],
         logo: "/portfolio/logos/your-pharmacy.webp",
         url: "https://your-pharm.vercel.app/",
